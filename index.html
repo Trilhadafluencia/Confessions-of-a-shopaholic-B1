@@ -1,0 +1,527 @@
+
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trilha da Fluência - Confessions of a Shopaholic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-escuro: #0a2742;
+            --azul-claro: #a8c4dc;
+            --off-white: #fafafa; 
+            --bronze: #b88a4d;
+            --champagne: #e2b07e;
+            --text-main: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* HEADER REDUZIDO E AJUSTADO */
+        header {
+            background-color: var(--azul-escuro);
+            color: #ffffff;
+            padding: 20px 20px; /* Reduzido */
+            text-align: center;
+            border-bottom: 5px solid var(--bronze);
+        }
+
+        header .brand-name { 
+            font-weight: 400; 
+            margin: 0; 
+            font-size: 12px; /* Pequeno */
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--azul-claro);
+            opacity: 0.8;
+        }
+        
+        header h1 { 
+            font-weight: 700; 
+            margin: 5px 0; 
+            font-size: 42px; /* Maior e em destaque */
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        header .subtitle { 
+            font-weight: 300; 
+            font-size: 16px; 
+            color: #ffffff; 
+            margin: 0; 
+            opacity: 0.9;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* SISTEMA DE ABAS (TABS) */
+        .tabs-header {
+            display: flex;
+            gap: 15px;
+            border-bottom: 2px solid var(--azul-claro);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            background-color: transparent;
+            color: var(--azul-escuro);
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+            text-transform: uppercase;
+        }
+        
+        .tab-button:hover {
+            opacity: 1;
+            background-color: rgba(168, 196, 220, 0.1);
+        }
+        
+        .tab-button.active {
+            background-color: var(--azul-escuro);
+            color: #ffffff;
+            opacity: 1;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* LAYOUT LATERAL (GRID) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-title {
+            color: var(--azul-escuro);
+            font-weight: 700;
+            font-size: 22px;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(10, 39, 66, 0.12);
+            border: 2px solid var(--champagne);
+            background-color: #000;
+        }
+
+        .faux-player {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+        }
+
+        .faux-player img {
+            width: 100%; height: 100%; object-fit: cover;
+            opacity: 0.8; transition: opacity 0.3s;
+        }
+
+        .play-button {
+            position: absolute;
+            background-color: var(--azul-escuro);
+            color: white;
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; padding-left: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .faux-player:hover .play-button {
+            transform: scale(1.1);
+            background-color: var(--bronze);
+        }
+
+        .instructions {
+            padding: 20px;
+            background-color: #ffffff;
+            border-left: 5px solid var(--bronze);
+            border-radius: 4px;
+            font-size: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            color: var(--azul-escuro);
+        }
+
+        .transcript-panel {
+            background-color: #ffffff;
+            border: 1px solid var(--azul-claro);
+            border-radius: 12px;
+            padding: 30px;
+            max-height: 550px;
+            overflow-y: auto;
+            font-size: 18px;
+            line-height: 1.8;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            color: #333;
+        }
+
+        .transcript-panel p {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* QUIZ STYLING */
+        .quiz-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--azul-escuro);
+        }
+
+        .question-card {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed var(--azul-claro);
+        }
+
+        .question-card:last-child { border-bottom: none; }
+
+        .question-text { 
+            font-weight: 700; 
+            margin-bottom: 20px; 
+            font-size: 17px; 
+            color: var(--azul-escuro);
+        }
+
+        .options { list-style: none; padding: 0; margin: 0; }
+        .options li { margin-bottom: 12px; }
+        .options label {
+            display: flex; align-items: center; padding: 14px 18px;
+            border: 1px solid var(--azul-claro); border-radius: 8px;
+            cursor: pointer; transition: 0.3s ease; font-size: 15px;
+            background-color: #ffffff;
+        }
+        .options label:hover { 
+            background-color: var(--off-white); 
+            border-color: var(--bronze);
+        }
+        
+        input[type="radio"] { 
+            margin-right: 15px; 
+            accent-color: var(--azul-escuro); 
+            width: 18px; height: 18px;
+        }
+
+        .btn-submit {
+            background-color: var(--azul-escuro); 
+            color: white; 
+            border: none;
+            padding: 18px 30px; 
+            font-size: 17px; 
+            font-weight: 700;
+            border-radius: 8px; 
+            cursor: pointer; 
+            width: 100%;
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--bronze);
+        }
+
+        #results {
+            margin-top: 25px; padding: 25px; border-radius: 8px;
+            font-weight: 700; text-align: center; display: none;
+            font-size: 18px;
+        }
+
+        .correct-answer { 
+            background-color: #e7f3ef !important; 
+            border-color: #28a745 !important; 
+            color: #155724 !important;
+        }
+        .wrong-answer { 
+            background-color: #fdf2f2 !important; 
+            border-color: #dc3545 !important; 
+            color: #721c24 !important;
+        }
+
+        /* SCROLLBAR CUSTOMIZATION */
+        .transcript-panel::-webkit-scrollbar { width: 8px; }
+        .transcript-panel::-webkit-scrollbar-track { background: var(--off-white); }
+        .transcript-panel::-webkit-scrollbar-thumb { background: var(--azul-claro); border-radius: 10px; }
+
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .sidebar { position: relative; top: 0; }
+            header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p class="brand-name">Trilha da fluência</p>
+        <h1>Confessions of a shopaholic</h1>
+        <p class="subtitle">Video Class Level B1</p>
+    </header>
+
+    <div class="page-wrapper">
+        
+        <div class="tabs-header">
+            <button class="tab-button active" onclick="openTab(event, 'tab-shadowing')">🎧 Shadowing</button>
+            <button class="tab-button" onclick="openTab(event, 'tab-quiz')">📝 Quiz</button>
+        </div>
+
+        <!-- ABA 1: SHADOWING -->
+        <div id="tab-shadowing" class="tab-content active">
+            <div class="content-grid">
+                <div class="sidebar">
+                    <h2 class="section-title">Shadowing Practice</h2>
+                    <div class="instructions">
+                        <strong>Goal:</strong> Listen and repeat simultaneously. Mimic the speaker's speed, emotion, and pauses to improve your natural flow.
+                    </div>
+                    <div class="video-container">
+                        <a href="https://www.youtube.com/watch?v=XdXAZUE9KyU" target="_blank" class="faux-player">
+                            <img src="https://img.youtube.com/vi/XdXAZUE9KyU/hqdefault.jpg" alt="Video Cover">
+                            <div class="play-button">▶</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="transcript-panel">
+                    <p><strong>[Transcription]</strong></p>
+                    <p>"When I was a little girl, there were real prices and Mom prices. Real prices got you shiny, sparkly things that lasted three weeks, and Mom prices got you brown things that lasted forever.</p>
+                    <p>('Did you notice they were 50% off?' 'Oh.')</p>
+                    <p>Yes, but when I looked into shop windows, I saw another world. A dreamy world full of perfect things. A world where grown-up girls got what they wanted. They were beautiful, like fairies or princesses. They didn't even need any money, they had magic cards.</p>
+                    <p>I wanted one. Little did I know I would end up with twelve. Rebecca Bloomwood, occupation: journalist. Jacket: Visa. Dress: AMEX. Belt: MasterCard. It's vintage, and I got 1% cash back. Bag: Gucci. I'm worth every penny.</p>
+                    <p>Moving to New York, I met guys, and that kind of put things in perspective. 'Cuz you know that thing when you see someone cute and he smiles, and your heart kind of goes like warm butter sliding down hot toast? Well, that's what it's like when I see a store. Only, it's better.</p>
+                    <p>You see, a man will never love you or treat you as well as a store. If a man doesn't fit, you can't exchange him seven days later for a gorgeous cashmere sweater. And a store always smells good. A store can awaken a lust for things you never even knew you needed. And when your fingers grasp those shiny, new bags... oh yes, oh yes... oh no, I spent $900."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 2: QUIZ -->
+        <div id="tab-quiz" class="tab-content">
+            <div class="content-grid">
+                <div class="sidebar">
+                    <h2 class="section-title">Comprehension Quiz</h2>
+                    <div class="instructions">
+                        <strong>Tip:</strong> Re-watch specific parts of the video if you are unsure about an answer. Focus on the financial vocabulary used.
+                    </div>
+                    <div class="video-container">
+                        <a href="https://www.youtube.com/watch?v=XdXAZUE9KyU" target="_blank" class="faux-player">
+                            <img src="https://img.youtube.com/vi/XdXAZUE9KyU/hqdefault.jpg" alt="Video Cover">
+                            <div class="play-button">▶</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="quiz-container">
+                    <form id="quizForm">
+                        <!-- Questão 1 -->
+                        <div class="question-card">
+                            <div class="question-text">1. According to young Rebecca, what was the difference between "real prices" and "Mom prices"?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q1" value="wrong"> "Mom prices" bought shiny things that broke easily.</label></li>
+                                <li><label><input type="radio" name="q1" value="correct"> "Mom prices" bought brown things that lasted forever.</label></li>
+                                <li><label><input type="radio" name="q1" value="wrong"> "Real prices" were always 50% off.</label></li>
+                                <li><label><input type="radio" name="q1" value="wrong"> "Real prices" were only for adults.</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 2 -->
+                        <div class="question-card">
+                            <div class="question-text">2. How did Rebecca describe the adult women she saw through the shop windows?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q2" value="wrong"> Like hard-working mothers looking for discounts.</label></li>
+                                <li><label><input type="radio" name="q2" value="correct"> Like fairies or princesses who had magic cards.</label></li>
+                                <li><label><input type="radio" name="q2" value="wrong"> Like sad people who had no money.</label></li>
+                                <li><label><input type="radio" name="q2" value="wrong"> Like store clerks working all day.</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 3 -->
+                        <div class="question-card">
+                            <div class="question-text">3. How many "magic cards" (credit cards) did Rebecca end up having as an adult?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q3" value="wrong"> 1</label></li>
+                                <li><label><input type="radio" name="q3" value="wrong"> 3</label></li>
+                                <li><label><input type="radio" name="q3" value="wrong"> 7</label></li>
+                                <li><label><input type="radio" name="q3" value="correct"> 12</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 4 -->
+                        <div class="question-card">
+                            <div class="question-text">4. What financial benefit did she get when buying her vintage belt with a MasterCard?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q4" value="wrong"> A 50% discount.</label></li>
+                                <li><label><input type="radio" name="q4" value="correct"> 1% cash back.</label></li>
+                                <li><label><input type="radio" name="q4" value="wrong"> Free shipping.</label></li>
+                                <li><label><input type="radio" name="q4" value="wrong"> A free Gucci bag.</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 5 -->
+                        <div class="question-card">
+                            <div class="question-text">5. When describing her Gucci bag, she says: "I'm worth every penny." What does "penny" mean?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q5" value="wrong"> A famous fashion designer.</label></li>
+                                <li><label><input type="radio" name="q5" value="wrong"> A type of expensive leather.</label></li>
+                                <li><label><input type="radio" name="q5" value="correct"> A small amount of money (a coin).</label></li>
+                                <li><label><input type="radio" name="q5" value="wrong"> A very high price tag.</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 6 -->
+                        <div class="question-card">
+                            <div class="question-text">6. Rebecca compares seeing a man smile to "warm butter sliding down hot toast". How does seeing a store make her feel?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q6" value="correct"> It feels even better.</label></li>
+                                <li><label><input type="radio" name="q6" value="wrong"> It feels exactly the same.</label></li>
+                                <li><label><input type="radio" name="q6" value="wrong"> It feels much worse.</label></li>
+                                <li><label><input type="radio" name="q6" value="wrong"> It makes her feel sick.</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 7 -->
+                        <div class="question-card">
+                            <div class="question-text">7. According to Rebecca, why is a store better than a man?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q7" value="wrong"> Men always smell better than stores.</label></li>
+                                <li><label><input type="radio" name="q7" value="wrong"> You can exchange a man if he doesn't fit.</label></li>
+                                <li><label><input type="radio" name="q7" value="correct"> If a man doesn't fit, you can't exchange him for a sweater.</label></li>
+                                <li><label><input type="radio" name="q7" value="wrong"> A man will always buy you everything you need.</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 8 -->
+                        <div class="question-card">
+                            <div class="question-text">8. What is the meaning of the verb "exchange" in the context of shopping?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q8" value="wrong"> To give a gift to a friend.</label></li>
+                                <li><label><input type="radio" name="q8" value="correct"> To return an item and get a different one instead.</label></li>
+                                <li><label><input type="radio" name="q8" value="wrong"> To buy something online with a discount.</label></li>
+                                <li><label><input type="radio" name="q8" value="wrong"> To throw an item in the trash.</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 9 -->
+                        <div class="question-card">
+                            <div class="question-text">9. What does a store awaken in her?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q9" value="wrong"> A deep sadness about her childhood.</label></li>
+                                <li><label><input type="radio" name="q9" value="correct"> A lust (strong desire) for things she never knew she needed.</label></li>
+                                <li><label><input type="radio" name="q9" value="wrong"> A need to call her mother.</label></li>
+                                <li><label><input type="radio" name="q9" value="wrong"> A feeling of wanting to save money.</label></li>
+                            </ul>
+                        </div>
+
+                        <!-- Questão 10 -->
+                        <div class="question-card">
+                            <div class="question-text">10. How does the scene end when she finally grasps the shiny new bags?</div>
+                            <ul class="options">
+                                <li><label><input type="radio" name="q10" value="wrong"> She meets a new man in the store.</label></li>
+                                <li><label><input type="radio" name="q10" value="wrong"> She returns all the items she bought.</label></li>
+                                <li><label><input type="radio" name="q10" value="correct"> She realizes she spent $900 and panics.</label></li>
+                                <li><label><input type="radio" name="q10" value="wrong"> She loses all her magic cards.</label></li>
+                            </ul>
+                        </div>
+
+                        <button type="button" class="btn-submit" onclick="checkAnswers()">Ver Resultados</button>
+                        <div id="results"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => button.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            const totalQuestions = 10;
+            const form = document.getElementById('quizForm');
+            const resultsDiv = document.getElementById('results');
+
+            const allLabels = form.querySelectorAll('label');
+            allLabels.forEach(label => label.classList.remove('correct-answer', 'wrong-answer'));
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selectedOption = form.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption) {
+                    if (selectedOption.value === 'correct') {
+                        score++;
+                        selectedOption.parentElement.classList.add('correct-answer');
+                    } else {
+                        selectedOption.parentElement.classList.add('wrong-answer');
+                        const correctOption = form.querySelector(`input[name="q${i}"][value="correct"]`);
+                        if(correctOption) correctOption.parentElement.classList.add('correct-answer');
+                    }
+                } else {
+                    const correctOption = form.querySelector(`input[name="q${i}"][value="correct"]`);
+                    if(correctOption) correctOption.parentElement.classList.add('correct-answer');
+                }
+            }
+
+            resultsDiv.style.display = 'block';
+            resultsDiv.style.backgroundColor = score >= 7 ? '#e7f3ef' : '#fdf2f2';
+            resultsDiv.style.color = score >= 7 ? '#155724' : '#721c24';
+            resultsDiv.style.border = score >= 7 ? '1px solid #28a745' : '1px solid #dc3545';
+            resultsDiv.innerHTML = `Excellent! You scored ${score} out of ${totalQuestions}!`;
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
